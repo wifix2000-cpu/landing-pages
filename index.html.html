@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Dead Redemption | Netflix Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at 30% 50%, #1a0505 0%, #000 70%);
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* ── توهجات خلفية متعددة ── */
+        .background-glow {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            background: rgba(229, 9, 20, 0.12);
+            filter: blur(180px);
+            border-radius: 50%;
+            z-index: 0;
+            top: 50%; left: 30%;
+            transform: translate(-50%, -50%);
+            animation: pulse-glow 4s ease-in-out infinite alternate;
+        }
+
+        .background-glow-2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: rgba(120, 40, 10, 0.1);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: 0;
+            top: 60%; left: 70%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes pulse-glow {
+            from { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+            to   { opacity: 1;   transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* ── الكارد الرئيسية ── */
+        .premium-card {
+            position: relative;
+            z-index: 1;
+            width: 95%;
+            max-width: 1000px;
+            background: #0f0f0f;
+            display: flex;
+            border-radius: 25px;
+            overflow: hidden;
+
+            /* إطار ذهبي */
+            box-shadow:
+                0 0 0 1px rgba(200,168,75,0.5),
+                0 0 0 3px rgba(0,0,0,0.9),
+                0 0 0 4px rgba(200,168,75,0.2),
+                0 50px 100px rgba(0,0,0,0.9),
+                0 0 60px rgba(229,9,20,0.08);
+
+            animation: card-in 0.8s cubic-bezier(.22,1,.36,1) both;
+        }
+
+        @keyframes card-in {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0)    scale(1); }
+        }
+
+        /* خط ذهبي علوي */
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                #a0722a 10%,
+                #f5e08a 30%,
+                #ffd700 50%,
+                #f5e08a 70%,
+                #a0722a 90%,
+                transparent 100%);
+            z-index: 10;
+        }
+
+        /* ── جانب الصورة ── */
+        .visual-container {
+            flex: 1;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            min-height: 420px;
+        }
+
+        .visual-container img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            display: block;
+            transition: transform 8s ease;
+        }
+
+        .premium-card:hover .visual-container img {
+            transform: scale(1.05);
+        }
+
+        /* تلاشي نحو اليمين */
+        .visual-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 55%, #0f0f0f 100%);
+        }
+
+        /* شارة نتفليكس فوق الصورة */
+        .netflix-stamp {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            z-index: 5;
+            background: rgba(229, 9, 20, 0.9);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 4px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ── جانب المحتوى ── */
+        .content-side {
+            flex: 1.2;
+            padding: 50px 48px;
+            background: linear-gradient(135deg, #141414 0%, #0a0a0a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .edition-badge {
+            color: #c8a84b;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edition-badge::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(200,168,75,0.4), transparent);
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.4rem, 4vw, 3.2rem);
+            text-transform: uppercase;
+            line-height: 0.95;
+            margin-bottom: 20px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .description {
+            color: #999;
+            font-size: 0.88rem;
+            line-height: 1.75;
+            margin-bottom: 34px;
+            border-left: 2px solid rgba(229,9,20,0.5);
+            padding-left: 14px;
+        }
+
+        /* ── زر التحميل ── */
+        .download-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #b9090b 0%, #e50914 50%, #b9090b 100%);
+            background-size: 200% auto;
+            color: #fff;
+            text-align: center;
+            padding: 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: background-position 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.45);
+            margin-bottom: 26px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* وميض الزر */
+        .download-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-20deg);
+            animation: btn-shine 3s infinite 1.5s;
+        }
+
+        @keyframes btn-shine {
+            0%   { left: -100%; }
+            55%  { left: 130%; }
+            100% { left: 130%; }
+        }
+
+        .download-btn:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 42px rgba(229, 9, 20, 0.65);
+        }
+
+        /* ── الفوتر ── */
+        .footer-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 20px;
+        }
+
+        .platforms {
+            font-size: 0.82rem;
+            color: #bbb;
+            display: flex;
+            gap: 14px;
+        }
+
+        .rating {
+            color: #facc15;
+            font-weight: bold;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ── الجوال ── */
+        @media (max-width: 800px) {
+            body { align-items: flex-start; overflow-y: auto; padding: 20px 0; }
+            .premium-card { flex-direction: column; max-width: 100%; margin: 0 12px; }
+            .visual-container { min-height: 240px; }
+            .visual-container::after {
+                background: linear-gradient(180deg, transparent 50%, #0f0f0f 100%);
+            }
+            .content-side { padding: 28px 24px 36px; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-glow"></div>
+    <div class="background-glow-2"></div>
+
+    <div class="premium-card">
+
+        <!-- صورة الغلاف -->
+        <div class="visual-container">
+            <img src="https://i.postimg.cc/85Wd0w3N/e936732db7a9443655398440a5e3e0e894afc4f2.jpg" alt="RDR Netflix">
+            <div class="netflix-stamp">Netflix Edition</div>
+        </div>
+
+        <!-- المحتوى -->
+        <div class="content-side">
+
+            <div class="edition-badge">Netflix Special Edition</div>
+
+            <h1>Red Dead<br>Redemption</h1>
+
+            <p class="description">
+                Red Dead Redemption Netflix Mod APK is all here for fans who want the full outlaw adventure — unlimited resources, unlocked missions, zero restrictions, and a smoother, richer experience inside one of the most iconic worlds ever created.
+            </p>
+
+            <a href="https://authenticateapp.online/cl/i/7jvn3g" class="download-btn">⬇ Install Now</a>
+
+            <div class="footer-stats">
+                <div class="platforms">
+                    <span>🤖 Android</span>
+                    <span style="opacity:0.3">|</span>
+                    <span>🍎 iOS</span>
+                </div>
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐ <span>4.9 / 5</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
